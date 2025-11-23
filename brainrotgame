@@ -1,0 +1,64 @@
+-- Game Variables
+local brainrots = {}
+local dealer = {name = "Dr. Mindbender", inventory = {"Brainrot A", "Brainrot B", "Brainrot C"}}
+local player = {money = 100, experiments = {}}
+
+-- Function to buy brainrots
+function buyBrainrot(brainrot)
+    for i, item in ipairs(dealer.inventory) do
+        if item == brainrot and player.money >= 20 then
+            table.insert(brainrots, brainrot)
+            player.money = player.money - 20
+            print("You bought " .. brainrot)
+            return
+        end
+    end
+    print("Not enough money or item not available.")
+end
+
+-- Function to perform experiments
+function performExperiment(brainrot)
+    for i, item in ipairs(brainrots) do
+        if item == brainrot then
+            table.insert(player.experiments, "Experiment on " .. brainrot)
+            print("Experiment performed on " .. brainrot)
+            return
+        end
+    end
+    print("You don't have that brainrot.")
+end
+
+-- Function to fight the evil scientist
+function fightEvilScientist()
+    if #player.experiments > 0 then
+        print("You fought the evil scientist with your experiments!")
+        player.experiments = {}
+    else
+        print("You need to perform experiments before fighting!")
+    end
+end
+
+-- Game Loop
+while true do
+    print("1. Buy Brainrot\n2. Perform Experiment\n3. Fight Evil Scientist\n4. Exit")
+    local choice = io.read()
+    
+    if choice == "1" then
+        print("Available Brainrots: " .. table.concat(dealer.inventory, ", "))
+        print("Enter the name of the brainrot you want to buy:")
+        local brainrot = io.read()
+        buyBrainrot(brainrot)
+    elseif choice == "2" then
+        print("Your Brainrots: " .. table.concat(brainrots, ", "))
+        print("Enter the name of the brainrot you want to experiment on:")
+        local brainrot = io.read()
+        performExperiment(brainrot)
+    elseif choice == "3" then
+        fightEvilScientist()
+    elseif choice == "4" then
+        print("Exiting the game.")
+        break
+    else
+        print("Invalid choice. Please try again.")
+    end
+end
